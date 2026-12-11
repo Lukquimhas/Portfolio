@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Silva | Digital, Tecnologia & Escala de Resultados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0d12;
+      --bg-secondary: #131722;
+      --bg-card: #181d2a;
+      --accent: #f26522;
+      --accent-hover: #ff7a38;
+      --text-primary: #f5f7fa;
+      --text-secondary: #a1aab8;
+      --border: #252c3d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(242, 101, 34, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(242, 101, 34, 0.3);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-item p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+    }
+
+    .section-tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(242, 101, 34, 0.5);
+    }
+
+    .card-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .case-block {
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .case-block strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tech-pill {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .about-box {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-box p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      border-radius: 12px;
+    }
+
+    .pillar h4 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .pillar span {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+
+    .cta h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">LUCAS SILVA<span>.DIGITAL</span></a>
+      <nav class="nav-links">
+        <a href="#projetos">Projetos & Cases</a>
+        <a href="#solucoes">Como Ajudo</a>
+        <a href="#sobre">Sobre & Visão</a>
+      </nav>
+      <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20meu%20neg%C3%B3cio." target="_blank" class="btn btn-primary">Falar no WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Análise e Desenv. de Sistemas • Estratégia & Escala</span>
+        <h1>Transformo dados, processos e presença digital em <span>crescimento real</span> para empresas.</h1>
+        <p>
+          Sou Lucas Silva. Uno visão técnica de sistemas, automação inteligente e análise de indicadores para ajudar negócios a recuperarem receita, organizarem operações e venderem mais no ambiente digital.
+        </p>
+        <div class="hero-actions">
+          <a href="#projetos" class="btn btn-primary">Ver Projetos Reais</a>
+          <a href="https://instagram.com/lucassilva.digital" target="_blank" class="btn btn-outline">Acompanhar no Instagram</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-item">
+            <h3>Automação Inteligente</h3>
+            <p>Eliminação de tarefas manuais repetitivas com Python e lógica de dados</p>
+          </div>
+          <div class="metric-item">
+            <h3>Clareza Financeira</h3>
+            <p>Dashboards executivos para acompanhar faturamento e cobranças em tempo real</p>
+          </div>
+          <div class="metric-item">
+            <h3>Visão de Escala</h3>
+            <p>Estratégia digital e processos estruturados para crescer com consistência</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Portfólio Prático</span>
+          <h2>Projetos & Resultados Aplicados</h2>
+          <p>Soluções construídas na prática para resolver gargalos financeiros, operacionais e de tomada de decisão.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="card-tag">Automação & Recuperação de Receita</span>
+              <h3>Sistema Automatizado de Cobrança de Comissões</h3>
+              <p class="case-block">
+                <strong>O Desafio:</strong> Um alto volume de comissões a receber dependia de conferência manual em planilhas e envio individual de e-mails para fornecedores inadimplentes, gerando atraso no caixa e gargalo operacional.
+              </p>
+              <p class="case-block">
+                <strong>A Solução:</strong> Desenvolvimento de uma automação inteligente em Python capaz de ler a base de fornecedores, identificar valores em aberto, estruturar os dados e disparar cobranças personalizadas automaticamente por e-mail.
+              </p>
+              <p class="case-block">
+                <strong>O Impacto:</strong> Redução drástica do trabalho manual, ganho de escala nos disparos de cobrança e aceleração na recuperação de comissões pendentes.
+              </p>
+            </div>
+            <div class="tech-list">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Automação de E-mail</span>
+              <span class="tech-pill">Leitura de Planilhas</span>
+              <span class="tech-pill">Processos Financeiros</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">Inteligência de Dados & Diretoria</span>
+              <h3>Análise Inteligente da Carteira de Cobrança</h3>
+              <p class="case-block">
+                <strong>O Desafio:</strong> Falta de visibilidade consolidada sobre clientes e parceiros pendentes, valores em risco e prioridades de cobrança para apresentação executiva.
+              </p>
+              <p class="case-block">
+                <strong>A Solução:</strong> Estruturação de rotina analítica automatizada para cruzar registros financeiros, classificar pendências por status e montante e gerar relatórios executivos claros para a diretoria.
+              </p>
+              <p class="case-block">
+                <strong>O Impacto:</strong> Apoio direto na tomada de decisão gerencial, priorização das cobranças de maior impacto financeiro e maior previsibilidade de recebimentos.
+              </p>
+            </div>
+            <div class="tech-list">
+              <span class="tech-pill">Análise de Dados</span>
+              <span class="tech-pill">Relatórios Executivos</span>
+              <span class="tech-pill">Gestão de Carteira</span>
+              <span class="tech-pill">Python / Excel</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">Business Intelligence & KPIs</span>
+              <h3>Dashboards Executivos de Faturamento e Comissões</h3>
+              <p class="case-block">
+                <strong>O Desafio:</strong> Dados espalhados dificultavam o acompanhamento semanal do que havia sido faturado, cobrado, baixado no sistema e ainda pendente de recebimento.
+              </p>
+              <p class="case-block">
+                <strong>A Solução:</strong> Criação de painéis interativos no Power BI conectando indicadores de faturamento, status de cobrança e retorno financeiro após a implementação das automações.
+              </p>
+              <p class="case-block">
+                <strong>O Impacto:</strong> Reuniões semanais de alinhamento guiadas por números em tempo real, com acompanhamento claro da evolução dos recebimentos e eficiência da operação.
+              </p>
+            </div>
+            <div class="tech-list">
+              <span class="tech-pill">Power BI</span>
+              <span class="tech-pill">KPIs Financeiros</span>
+              <span class="tech-pill">Visualização de Dados</span>
+              <span class="tech-pill">Gestão à Vista</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-tag">Engenharia de Software & Banco de Dados</span>
+              <h3>Sistemas de Controle & Arquitetura Relacional</h3>
+              <p class="case-block">
+                <strong>O Desafio:</strong> Necessidade de controlar fluxos de acesso, cadastros e registros operacionais com segurança e integridade das informações.
+              </p>
+              <p class="case-block">
+                <strong>A Solução:</strong> Modelagem de banco de dados relacional e desenvolvimento de sistemas orientados a regras de negócio aplicadas no curso de Análise e Desenvolvimento de Sistemas.
+              </p>
+              <p class="case-block">
+                <strong>O Impacto:</strong> Base técnica sólida para desenhar soluções sob medida, estruturar dados corretamente e conectar tecnologia aos objetivos do negócio.
+              </p>
+            </div>
+            <div class="tech-list">
+              <span class="tech-pill">SQL & Banco de Dados</span>
+              <span class="tech-pill">Lógica de Sistemas</span>
+              <span class="tech-pill">Arquitetura de Software</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Frentes de Atuação</span>
+          <h2>Como Posso Ajudar Sua Empresa</h2>
+          <p>Estratégia prática para empresas que querem parar de perder tempo no operacional e crescer com estrutura.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div>
+              <span class="card-tag">01 • Eficiência Operacional</span>
+              <h3>Automação de Processos & Rotinas</h3>
+              <p class="case-block">
+                Mapeamento de tarefas repetitivas em planilhas, e-mails e controles internos para criar automações que economizam horas da equipe e reduzem falhas humanas.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="card-tag">02 • Decisão Baseada em Números</span>
+              <h3>Dashboards & Organização de Dados</h3>
+              <p class="case-block">
+                Estruturação de indicadores claros de vendas, cobrança e faturamento para o dono do negócio enxergar exatamente onde está ganhando ou deixando dinheiro na mesa.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="card-tag">03 • Posicionamento & Vendas</span>
+              <h3>Presença Digital & Estratégia de Escala</h3>
+              <p class="case-block">
+                Fortalecimento do posicionamento digital, estruturação de canais de atendimento e uso inteligente da tecnologia para atrair e converter mais clientes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <span class="section-tag">Quem está por trás</span>
+            <h2 style="font-size: 1.9rem; margin-bottom: 16px;">Tecnologia, disciplina e construção diária.</h2>
+            <p>
+              Sou estudante de <strong>Análise e Desenvolvimento de Sistemas</strong>, com experiência prática na área financeira, automação de processos com Python e criação de painéis gerenciais em Power BI.
+            </p>
+            <p>
+              Acredito que toda empresa — pequena ou grande — cresce muito mais rápido quando une <strong>processos organizados, leitura inteligente de números e presença digital forte</strong>. No meu perfil <strong>@lucassilva.digital</strong>, compartilho essa jornada na prática: negócios, tecnologia, educação financeira e evolução constante.
+            </p>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar">
+              <h4>💻 Base Técnica Sólida</h4>
+              <span>Desenvolvimento de sistemas, Python, banco de dados e análise de indicadores.</span>
+            </div>
+            <div class="pillar">
+              <h4>📊 Visão de Negócio</h4>
+              <span>Foco em faturamento, recuperação de receita e eficiência real no dia a dia.</span>
+            </div>
+            <div class="pillar">
+              <h4>🧭 Mentalidade de Crescimento</h4>
+              <span>Consistência, clareza de metas e evolução contínua em cada projeto entregue.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Vamos levar seu negócio para o próximo nível?</h2>
+        <p>
+          Se você quer organizar processos, enxergar seus números com clareza ou estruturar sua presença digital, me chame direto no WhatsApp.
+        </p>
+        <div class="hero-actions" style="justify-content: center;">
+          <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20meu%20neg%C3%B3cio." target="_blank" class="btn btn-primary">Chamar no WhatsApp</a>
+          <a href="https://instagram.com/lucassilva.digital" target="_blank" class="btn btn-outline">@lucassilva.digital</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Lucas Silva (@lucassilva.digital) • Tecnologia, Negócios & Crescimento Digital.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
